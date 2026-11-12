@@ -80,10 +80,13 @@ function sanitize(name) {
     .slice(0, 80) || 'meet';
 }
 
-function stamp() {
-  const d = new Date();
+// e.g. "12-Nov-2026 01.51 PM" (dd-mmm-yyyy, 12-hour; ':' isn't allowed in Windows file names).
+function stamp(d = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const h = d.getHours() % 12 || 12;
+  const ampm = d.getHours() < 12 ? 'AM' : 'PM';
+  return `${p(d.getDate())}-${MONTHS[d.getMonth()]}-${d.getFullYear()} ${p(h)}.${p(d.getMinutes())} ${ampm}`;
 }
 
 async function getMicMuted(tabId) {
