@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Meet Recorder</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { width: 300px; margin: 0; padding: 16px; font: 14px/1.4 system-ui, sans-serif; }
+    h1 { font-size: 15px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa0a6; }
+    .dot.rec { background: #d93025; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 50% { opacity: .3; } }
+    .timer { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 600; margin: 4px 0 12px; }
+    fieldset { border: 1px solid rgba(128,128,128,.4); border-radius: 8px; margin: 0 0 12px; padding: 8px 10px; }
+    legend { font-size: 12px; opacity: .7; padding: 0 4px; }
+    label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+    button { width: 100%; padding: 10px; border: 0; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; color: #fff; }
+    #start { background: #1a73e8; }
+    #stop { background: #d93025; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .note { font-size: 12px; opacity: .75; margin-top: 10px; }
+    a { color: #1a73e8; cursor: pointer; }
+    .hidden { display: none; }
+    .err { color: #d93025; font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1><span id="dot" class="dot"></span><span id="status">Ready</span></h1>
+  <div id="timer" class="timer hidden">00:00</div>
+
+  <div id="settings">
+    <fieldset>
+      <legend>Record</legend>
+      <label><input type="radio" name="mode" value="video" checked> Video + audio</label>
+      <label><input type="radio" name="mode" value="audio"> Audio only</label>
+      <label id="formatRow" class="hidden">Format
+        <select id="format">
+          <option value="mp3">MP3</option>
+          <option value="webm">WebM</option>
+        </select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Options</legend>
+      <label title="Silenced while you're muted in Meet"><input type="checkbox" id="mic" checked> My microphone</label>
+      <label><input type="checkbox" id="autostop" checked> Stop when I leave</label>
+      <label><input type="checkbox" id="remind" checked> Reminder in meetings</label>
+    </fieldset>
+    <div id="micGrant" class="note hidden">Mic not allowed. <a id="grantLink">Allow</a></div>
+  </div>
+
+  <button id="start">Start recording</button>
+  <button id="stop" class="hidden">Stop &amp; save</button>
+
+  <div id="err" class="err hidden"></div>
+  <div class="note">Shortcut <b id="shortcut">…</b> · <a id="shortcutLink">change</a></div>
+  <div class="note">Saves to Downloads › <b>MeetRecordings</b></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

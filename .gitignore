@@ -1,0 +1,16 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Packaged builds
+*.zip
+*.crx
+*.pem
+
+# Test recordings
+*.webm
+*.mp3
